@@ -1,0 +1,74 @@
+{
+  "narrator": {
+    "name": "Sutradhar (Narrator)",
+    "gender": "male",
+    "age": "45-55",
+    "design": "Deep, rich, resonant Indian male voice-over artist in his 50s, the classic Hindi TV serial narrator. Slow, weighty, theatrical delivery with long dramatic pauses, warm bass, crisp Hindi diction, studio-quality close microphone, no background noise.",
+    "tts": {
+      "stability": 0.55,
+      "similarity": 0.8,
+      "style": 0.45,
+      "speed": 0.9
+    }
+  },
+  "saas": {
+    "name": "Kaushalya Devi (Maa-ji, the saas)",
+    "gender": "female",
+    "age": "58-62",
+    "design": "Mature Indian woman around 60, the strict matriarch of a joint family in a Hindi TV drama. Deep, regal, commanding alto voice with authority and gravitas; can turn icy, furious or tender. Pure Hindi diction with a slight North Indian (Delhi/UP) flavour, theatrical and expressive, clear studio recording.",
+    "tts": {
+      "stability": 0.4,
+      "similarity": 0.8,
+      "style": 0.6,
+      "speed": 0.92
+    }
+  },
+  "gauri": {
+    "name": "Gauri (the new bahu)",
+    "gender": "female",
+    "age": "23-26",
+    "design": "Young Indian woman in her mid-20s, the sweet and sincere new daughter-in-law of a Hindi TV serial. Soft, warm, melodious voice, gentle and respectful, a little shy, capable of heartfelt crying. Clear standard Hindi, emotional and natural, clean studio recording.",
+    "tts": {
+      "stability": 0.45,
+      "similarity": 0.8,
+      "style": 0.5,
+      "speed": 0.95
+    }
+  },
+  "raghav": {
+    "name": "Raghav (the beta)",
+    "gender": "male",
+    "age": "27-30",
+    "design": "Indian man around 28, a friendly, slightly goofy mama's boy in a Hindi family comedy. Bright, boyish baritone, eager and warm, cracks into nervous stammering under pressure. Natural everyday Hindi, light comic timing, clean studio recording.",
+    "tts": {
+      "stability": 0.45,
+      "similarity": 0.75,
+      "style": 0.45,
+      "speed": 1.0
+    }
+  },
+  "pinky": {
+    "name": "Pinky (the scheming nanad)",
+    "gender": "female",
+    "age": "20-23",
+    "design": "Young Indian woman about 21, the dramatic, scheming younger sister-in-law of a Hindi TV serial. Bright, sharp, slightly nasal and theatrical; switches between fake-sweet, whiny and a hissing villain whisper, with a big over-the-top evil laugh. Modern urban Hindi with a sprinkle of English, clean studio recording.",
+    "tts": {
+      "stability": 0.35,
+      "similarity": 0.75,
+      "style": 0.7,
+      "speed": 1.0
+    }
+  },
+  "babuji": {
+    "name": "Babuji / Dinanath (the sasur)",
+    "gender": "male",
+    "age": "63-68",
+    "design": "Elderly Indian man around 65, a lovable retired grandfather with a sweet tooth in a Hindi family comedy. Gravelly, warm, slightly husky voice; comic, sheepish and mumbling, but able to boom heroically. Old-school Hindi with a North Indian accent, clean studio recording.",
+    "tts": {
+      "stability": 0.45,
+      "similarity": 0.8,
+      "style": 0.55,
+      "speed": 0.92
+    }
+  }
+}

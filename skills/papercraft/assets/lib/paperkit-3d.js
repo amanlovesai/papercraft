@@ -134,7 +134,8 @@ export function printScale() { return PRINT_SCALE; }
  *  contact    darkening toward the fold line { amount 0.1-0.14, height in units }: the card visibly touches the page
  *  back       'kraft' (55 % front colour + 45 % kraft), 'mirror' (same print mirrored, like a real die-cut) or a paint fn
  */
-export function makeCard(pts, { paint = null, paper, thickness = 0.08, edgeWidth = 0.06, edgeColor = 'auto', ink = '#3a291c', keyline = false, contact = { amount: 0.12, height: 0.4 }, pxPerUnit = 64, backRes = 0.5, seed = 1, back = 'kraft', tone = 0.04, geomPts = null, materials = null, folds = ['bottom'], rimLight = [-0.55, 0.83], glowColor = '#ffc45a', glow = 2.2, effects = 1, holes = null } = {}) {
+export function makeCard(pts, { paint = null, paper, thickness = 0.08, edgeWidth = 0.06, edgeColor = 'auto', ink = '#3a291c', keyline = false, contact = { amount: 0.12, height: 0.4 }, pxPerUnit = 64, backRes = 0.5, seed = 1, back = 'kraft', tone = 0.04, geomPts = null, materials = null, folds = ['bottom'], rimLight = [-0.55, 0.83], glowColor = '#ffc45a', glow = 2.2, effects = 1, holes = null, tooth = 0.45 } = {}) {
+  // tooth: strength of the print's paper tooth (printCard's tooth; lower it for pieces seen in big close-ups)
   // effects: 0 = print the layers flat (pieces the lens blurs: far rows, big foreground cards); builds much faster
   // rimLight: direction toward the key in the print (x right, y up): the side of the cut edge that gets the pale
   // highlight (key from the right: [0.55, 0.83]). back: 'kraft' | 'mirror' | paint fn | false (no back print).
@@ -179,7 +180,7 @@ export function makeCard(pts, { paint = null, paper, thickness = 0.08, edgeWidth
     if (edgeWidth > 0) P.rim({ width: edgeWidth, color: edgeColor, skip: foldSkip(folds, P.box), light: rimLight });
   };
   const bleed = edgeColor === 'auto' ? '#d9c8a8' : edgeColor;
-  const front = printCard(pts, { pxPerUnit, scale: PRINT_SCALE, sheet: paper.sheet, seed, bleed, effects, holes, paint: (P) => { if (paint) paint(P); else P.fill('#efe6d2'); finish(P); } });
+  const front = printCard(pts, { pxPerUnit, scale: PRINT_SCALE, sheet: paper.sheet, seed, bleed, effects, holes, tooth, paint: (P) => { if (paint) paint(P); else P.fill('#efe6d2'); finish(P); } });
   const avg = front.mean;
   const k = 1 + (r() * 2 - 1) * tone; // per-sheet tone: "the same colour" from slightly different sheets
   const tint = new THREE.Color().setRGB(k * (1 + (k - 1) * 0.35), k, k * (1 - (k - 1) * 0.5));

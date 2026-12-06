@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>sets</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "papercraft/": "../../../skills/papercraft/assets/" } }</script>
+</head><body>
+<script type="module">
+import { THREE, initKit } from './js/kit.js';
+import { createStage } from './js/stage.js';
+import { makeCast } from './js/characters.js';
+import { buildHall, buildKitchen, buildExterior } from './js/sets.js';
+const Q = new URLSearchParams(location.search);
+const W = +(Q.get('w') || 1280), Hh = +(Q.get('h') || 720);
+await document.fonts.load('700 20px "Baloo 2"'); await document.fonts.load('800 20px "Baloo 2"');
+const S = createStage({ w: W, h: Hh });
+document.body.appendChild(S.renderer.domElement);
+initKit(S.renderer);
+const which = Q.get('set') || 'hall';
+const set = { hall: buildHall, kitchen: buildKitchen, exterior: buildExterior }[which]();
+S.scene.add(set.group);
+const rise = Q.has('rise') ? +Q.get('rise') : 1;
+for (const h of set.hinges || []) { const k = Math.min(1, Math.max(0, (rise - h.delay) / (1 - h.delay + 1e-6))); if (h.lift) h.pivot.scale.setScalar(Math.max(0.001, k)); else h.pivot.rotation.x = -(1 - k) * Math.PI / 2; }
+if (Q.has('cast')) { const cast = makeCast(); const xs = Q.get('cast').split(';'); const names = ['saas', 'gauri', 'raghav', 'pinky', 'babuji']; xs.forEach((p, i) => { if (!p) return; const [x, z] = p.split(',').map(Number); cast[names[i]].root.position.set(x, 0, z); S.scene.add(cast[names[i]].root); }); }
+if (set.props.bowls && Q.has('bowls')) set.props.bowls.visible = true;
+const c = (Q.get('cam') || (which === 'exterior' ? '0,7,44,0,4,0' : '0,6.5,34,0,3,0')).split(',').map(Number);
+S.camera.position.set(c[0], c[1], c[2]); S.camera.lookAt(c[3], c[4], c[5]); S.post.focus.set(c[3], c[4], c[5]);
+if (Q.has('fov')) { S.camera.fov = +Q.get('fov'); S.camera.updateProjectionMatrix(); }
+S.setMood(Q.get('mood') || 'day');
+S.aim(new THREE.Vector3(c[3], 0, c[5]));
+S.render(0);
+window.__ready = true;
+</script></body></html>

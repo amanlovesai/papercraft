@@ -1,0 +1,10 @@
+# rebuilt by tools/render.py
+build/
+out/
+# the score and effects are synthesised by tools/gen_audio.py on the first render
+audio/music/*.wav
+audio/sfx/*.wav
+audio/.generated
+# built-in voices are kept as Opus (.ogg)
+audio/scratch/*.wav
+*.part

@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>कागज़ की हवेली — Episode 1</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<style>html,body{margin:0;background:#120806}canvas{display:block;max-width:100vw;height:auto;margin:auto}</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "papercraft/": "../../../skills/papercraft/assets/" } }</script>
+</head><body>
+<script type="module">
+// The film as a page. ?t=<seconds> shows one frame; ?play plays in real time (slow on a CPU); the renderer
+// (tools/render.py) calls window.__film.render(t) for every frame and gets a JPEG back.
+import { THREE, initKit } from './js/kit.js';
+import { createStage } from './js/stage.js';
+import { makeCast } from './js/characters.js';
+import { buildHall, buildKitchen, buildExterior } from './js/sets.js';
+import { buildProps } from './js/props.js';
+import { Director } from './js/director.js';
+import { Overlay } from './js/overlay.js';
+
+const Q = new URLSearchParams(location.search);
+const W = +(Q.get('w') || 1280), H = +(Q.get('h') || 720);
+for (const f of ['500 20px "Baloo 2"', '700 20px "Baloo 2"', '800 20px "Baloo 2"', 'italic 500 20px "Baloo 2"', '20px "Yatra One"', '20px "Rozha One"']) await document.fonts.load(f, 'कागज़ abc');
+const T = await (await fetch(Q.get('timeline') || '../build/timeline.json', { cache: 'no-store' })).json();
+const S = createStage({ w: W, h: H });
+initKit(S.renderer);
+const sets = { hall: buildHall(), kitchen: buildKitchen(), exterior: buildExterior() };
+const cast = makeCast();
+const props = buildProps();
+const D = new Director({ T, stage: S, cast, sets, props });
+const O = new Overlay(W, H, D);
+document.body.appendChild(O.c);
+
+function render(t, q = 0.9) {
+  const info = D.frame(t);
+  O.draw(S.renderer.domElement, t, info);
+  return q ? O.c.toDataURL('image/jpeg', q) : null;
+}
+window.__film = { duration: T.duration, fps: T.fps, render, D };
+// warm up: compile every set's shaders once
+for (const s of T.scenes) render(s.start + 0.5, 0);
+if (Q.has('t')) render(+Q.get('t'), 0);
+if (Q.has('play')) { const t0 = performance.now() - (+Q.get('t') || 0) * 1000; const loop = () => { render((performance.now() - t0) / 1000, 0); requestAnimationFrame(loop); }; loop(); }
+window.__ready = true;
+window.__frame = () => O.c.toDataURL('image/png');
+</script></body></html>

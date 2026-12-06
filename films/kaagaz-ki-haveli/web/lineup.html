@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>cast lineup</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "papercraft/": "../../../skills/papercraft/assets/" } }</script>
+</head><body>
+<script type="module">
+import { THREE, initKit, card, rect, flat } from './js/kit.js';
+import { createStage } from './js/stage.js';
+import { makeCast } from './js/characters.js';
+import { EMOTIONS, POSES } from './js/puppet.js';
+const Q = new URLSearchParams(location.search);
+const W = +(Q.get('w') || 1280), Hh = +(Q.get('h') || 720);
+await document.fonts.load('700 20px "Baloo 2"');
+const S = createStage({ w: W, h: Hh });
+document.body.appendChild(S.renderer.domElement);
+initKit(S.renderer);
+const floor = flat(card(rect(-14, -8, 14, 8), (P) => { P.fill('#d9c49a'); P.marks('brick', { color: '#b89a70', alpha: 0.5, size: 0.6, units: true }); }, { res: 24, edge: 0 }));
+S.scene.add(floor);
+const wall = card(rect(-14, 0, 14, 9), (P) => { P.fill('#e8b864'); }, { res: 16, edge: 0 }); wall.position.z = -4; S.scene.add(wall);
+const cast = makeCast();
+const order = ['saas', 'gauri', 'raghav', 'pinky', 'babuji'];
+const emo = Q.get('emo') || 'neutral', pose = Q.get('pose') || 'rest', mouth = Q.get('mouth');
+order.forEach((k, i) => {
+  const p = cast[k]; p.root.position.set(-6 + i * 3, 0, 0); S.scene.add(p.root);
+  const E = EMOTIONS[emo], Po = POSES[pose];
+  p.apply({ lids: E.lids, mouth: mouth || E.mouth, brow: E.brow, browSplit: E.browSplit, iris: E.iris, blush: E.blush, tears: E.tears, tearPhase: 0.3, sweat: E.sweat,
+    gaze: [Q.has('gx') ? +Q.get('gx') : 0, 0], arms: { A: Po.A, B: Po.B }, hands: { A: Po.handA, B: Po.handB } });
+});
+const close = Q.get('close');
+const cam = S.camera;
+if (close) { const p = cast[close]; const y = p.design.neck + p.design.head.ry; cam.position.set(p.root.position.x, y + 0.3, 6); S.post.focus.set(p.root.position.x, y, 0); cam.lookAt(p.root.position.x, y, 0); }
+else { cam.position.set(0, 6, 26); S.post.focus.set(0, 2, 0); cam.lookAt(0, 1.9, 0); }
+S.setMood(Q.get('mood') || 'day');
+S.aim(new THREE.Vector3(0, 0, 0));
+S.render(0);
+window.__ready = true;
+</script></body></html>

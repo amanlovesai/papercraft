@@ -1,0 +1,362 @@
+# ============================================================================================================
+#  कागज़ की हवेली — Episode 1: खीर में नमक        (screenplay, compiled by tools/build_timeline.py)
+# ============================================================================================================
+#  SYNTAX
+#  SCENE <id> set=<exterior|hall|kitchen> mood=<dawn|day|afternoon|evening|night>
+#  @cast  name=x[,z] ...             who is on stage at the scene start (everyone else is hidden)
+#  @shot  <type> [subject] [k=v]     camera from here on: wide | wideL | wideR | med <c> | close <c> | ecu <c> |
+#                                    two <a>,<b> | group <a>,<b>,.. | insert <prop> | rise | gate | facade
+#  @wait  <sec>                      let time pass (everything else is instant unless it says otherwise)
+#  @sfx   <name> [vol=1] [at=0]      a sound effect (audio/sfx/<name>.wav)
+#  @music <cue>|stop [fade=1]        switch the background score (audio/music/<cue>.wav)
+#  @emo / @pose / @look <char> <v>   face, arms, where the eyes go
+#  @walk  <char> x[,z] <dur>          @enter <char> <left|right> x[,z] <dur>     @exit <char> <left|right> <dur>
+#  @zoom3 <char>                     the triple snap-zoom with a dhum-ta-na sting        (takes 1.7 s)
+#  @zooms a,b,c                      one snap-zoom per face, whip between them           (0.8 s each)
+#  @flash                            lightning + thunder
+#  @thaali                           the tray falls in slow motion, three times, three angles (takes 6.6 s)
+#  @prop  <name> <state>             props: newspaper, kangan, labels, spoon, tray, laddoo, crumbs, silhouette ...
+#  @title <main|episode|end>         paper title cards (take 4.5 s)
+#  @wipe                             a paper page-turn between scenes                      (takes 1.0 s)
+#
+#  DIALOGUE    ID speaker [emo=] [pose=] [shot=] [look=] [pre=] [post=] [off=1] | हिंदी | Roman | English | delivery
+#  Audio for a line is audio/dialogue/<ID>.wav (or .mp3/.m4a/.ogg/.flac). Missing audio -> an estimated length,
+#  subtitles and lip flaps keep the timing. shot= on a line switches the camera for that line.
+# ============================================================================================================
+
+
+# ------------------------------------------------------------------------------------------------------------
+SCENE S0 set=exterior mood=dawn
+@music title
+@shot rise
+@prop haveli flat
+@wait 1.2
+@prop haveli rise
+@sfx shankh vol=0.8
+@wait 2.6
+@sfx temple_bell vol=0.7
+N_01 narrator | शहर के बीचों-बीच... एक हवेली है। कागज़ की हवेली। | Shehar ke beechon-beech... ek haveli hai. Kaagaz ki haveli. | In the heart of the city stands a mansion... a mansion made of paper. | Deep dramatic TV voice-over, slow; pause at the dots; weight on "कागज़ की हवेली".
+@shot facade
+N_02 narrator | जहाँ रिश्ते कागज़ जैसे नाज़ुक हैं... और साज़िशें, उतनी ही तीखी। | Jahaan rishte kaagaz jaise naazuk hain... aur saazishein, utni hi teekhi. | Where relationships are as fragile as paper... and conspiracies just as sharp. | Ominous, a smile in the voice on "साज़िशें".
+@title main
+N_03 narrator | और आज इस हवेली में है... नई बहू की पहली रसोई! | Aur aaj is haveli mein hai... nayi bahu ki pehli rasoi! | And today, in this mansion... it is the new bride's first cooking! | Building excitement, big finish on "पहली रसोई".
+@title episode
+@wipe
+
+
+# ------------------------------------------------------------------------------------------------------------
+SCENE S1 set=hall mood=day
+@cast saas=-9,-1.6 babuji=-3,-2.4
+@pose babuji read
+@prop newspaper up
+@music morning
+@shot wide
+@pose saas aarti
+@sfx puja_bell
+@wait 1.4
+@sfx puja_bell
+@shot med saas
+@wait 1.2
+@enter gauri right -6.2,-0.6 2.2
+@shot wideL
+@wait 1.6
+@pose gauri namaste
+S1_01 gauri emo=happy shot=two:gauri,saas look=saas | प्रणाम माँजी। | Pranaam Maa-ji. | Good morning, Mother. (with respect) | Soft, sweet, respectful young woman; gentle smile.
+@pose saas bless
+S1_02 saas emo=proud look=gauri | सदा सुहागन रहो, बहू। | Sada suhaagan raho, bahu. | May you always be blessed, daughter-in-law. | Regal matriarch blessing, warm but formal, slow.
+@pose gauri rest
+@pose saas rest
+@sfx keys
+@walk saas -8.1,0.5 1.0
+@wait 0.6
+S1_03 saas emo=stern pose=raise shot=wide | सुनो सब! आज इस घर की नई बहू की पहली रसोई है। | Suno sab! Aaj is ghar ki nayi bahu ki pehli rasoi hai. | Listen, everyone! Today is the new bride's first cooking in this house. | Loud announcement to the whole house, commanding.
+@pose saas rest
+@enter raghav right -1.0,0 1.6
+@wait 1.0
+S1_04 raghav emo=happy look=saas | पहली रसोई? वाह! तो आज कुछ मीठा बनेगा? | Pehli rasoi? Waah! Toh aaj kuch meetha banega? | First cooking? Wow! So something sweet today? | Cheerful, boyish, excited.
+S1_05 saas emo=proud look=raghav | मीठा नहीं राघव... खीर! हमारे खानदान की मशहूर केसर-बादाम वाली खीर। | Meetha nahin Raghav... kheer! Hamaare khaandaan ki mash-hoor kesar-baadaam waali kheer. | Not just sweet, Raghav... kheer! Our family's famous saffron-almond kheer. | Proud, savouring each word, a dramatic pause before "खीर".
+@prop newspaper down
+@pose babuji rest
+S1_06 babuji emo=happy shot=close look=saas | खीर? अहा! मेरे लिए एक बड़ी कटोरी... | Kheer? Aha! Mere liye ek badi katori... | Kheer? Aha! A big bowl for me... | Old man suddenly delighted, greedy and playful, voice rising.
+S1_07 saas emo=angry pose=point shot=two:saas,babuji look=babuji | आपके लिए एक चम्मच भी नहीं! शुगर तीन सौ है आपकी! | Aapke liye ek chammach bhi nahin! Sugar teen sau hai aapki! | Not even a spoon for you! Your sugar is three hundred! | Sharp scolding wife, fast and loud.
+@pose saas rest
+S1_08 babuji emo=sad shot=close | तीन सौ... तो क्या? इंसान जीना छोड़ दे? | Teen sau... toh kya? Insaan jeena chhod de? | Three hundred... so what? Should a man stop living? | Sulky, comic self-pity, mumbling.
+@prop newspaper up
+@pose babuji read
+@prop kangan show
+S1_09 saas emo=proud pose=give shot=med look=gauri | और सुनो... अगर खीर मुझे पसंद आई, तो ये खानदानी कंगन... आज से गौरी के। | Aur suno... agar kheer mujhe pasand aayi, toh yeh khaandaani kangan... aaj se Gauri ke. | And listen... if I like the kheer, these ancestral bangles... are Gauri's from today. | Ceremonial, slow, weighty; a long pause before "आज से गौरी के".
+@sfx sparkle
+@emo gauri shy
+@wait 0.6
+@enter pinky right 1.8,0.4 0.9
+S1_10 pinky emo=shocked pose=raise shot=med look=saas | क्या?! दादी वाले कंगन?! माँ, वो कंगन तो आपने मुझे देने का वादा किया था! | Kya?! Daadi waale kangan?! Maa, woh kangan toh aapne mujhe dene ka vaada kiya tha! | What?! Grandma's bangles?! Mom, you promised those bangles to me! | Young woman, outraged, whiny and dramatic, almost shrieking.
+@pose pinky hips
+S1_11 saas emo=stern shot=two:saas,pinky look=pinky | पिंकी... खानदानी कंगन हमेशा घर की बहू के हाथ में जाते हैं। यही रीत है। | Pinky... khaandaani kangan hamesha ghar ki bahu ke haath mein jaate hain. Yahi reet hai. | Pinky... the family bangles always go to the bride of the house. That is the tradition. | Firm, final, calm authority.
+@prop kangan hide
+@emo pinky evil
+@zoom3 pinky
+@pose gauri namaste
+S1_12 gauri emo=nervous shot=med look=saas | माँजी, मैं पूरी कोशिश करूँगी। आपका सिर कभी झुकने नहीं दूँगी। | Maa-ji, main poori koshish karoongi. Aapka sir kabhi jhukne nahin doongi. | Mother, I will try my very best. I will never let your head bow in shame. | Earnest, a little nervous, sincere promise.
+@pose gauri rest
+@pose pinky cross
+S1_13 pinky emo=evil shot=close look=camera | कोशिश तो तुम करोगी, भाभी... पर खीर बनेगी... मेरी मर्ज़ी से! | Koshish toh tum karogi, bhabhi... par kheer banegi... meri marzi se! | You will try, sister-in-law... but the kheer will turn out... the way I want! | Villain aside to camera: low, scheming whisper that ends in a hiss.
+@flash
+@wait 0.9
+@wipe
+
+
+# ------------------------------------------------------------------------------------------------------------
+SCENE S2 set=kitchen mood=day
+@cast gauri=-2.4,-1.4
+@music kitchen
+@pose gauri stir
+@shot wide
+@sfx boil vol=0.6
+@wait 1.6
+@sfx cooker_whistle
+@emo gauri shocked
+@shot close gauri
+@wait 1.3
+@emo gauri happy
+@shot med gauri
+S2_01 gauri emo=happy pose=stir | दूध उबल गया, चावल पक गए... अब बस इलायची, केसर... और चीनी! | Doodh ubal gaya, chaawal pak gaye... ab bas ilaayachi, kesar... aur cheeni! | The milk has boiled, the rice is cooked... now just cardamom, saffron... and sugar! | Happy, humming to herself while cooking, ticking off a list.
+@shot insert tins
+@wait 1.8
+@enter raghav left -5.4,-0.6 1.6
+@shot two:raghav,gauri
+@wait 0.6
+S2_02 raghav emo=happy look=gauri | हम्म... खुशबू तो बड़ी अच्छी आ रही है। खीर की... या खीर बनाने वाली की? | Hmm... khushboo toh badi achhi aa rahi hai. Kheer ki... ya kheer banaane waali ki? | Hmm... something smells lovely. The kheer... or the one making it? | Romantic, teasing, filmy flirt.
+@pose gauri cheek
+S2_03 gauri emo=shy look=raghav | धत्! माँजी ने सुन लिया तो... | Dhat! Maa-ji ne sun liya toh... | Stop it! If Mother hears you... | Shy giggle, embarrassed, whispering.
+S2_04 saas off=1 emo=angry | राघव! कहाँ है तू? मेरा चश्मा ढूँढ! | Raghav! Kahaan hai tu? Mera chashma dhoondh! | Raghav! Where are you? Find my glasses! | Off-screen shout from another room, loud and bossy.
+@emo raghav shocked
+@zoom3 raghav
+S2_05 raghav emo=nervous pose=raise | आया माँ! | Aaya Maa! | Coming, Mom! | Panicked, instant obedience, already running.
+@exit raghav left 0.9
+@pose gauri think
+S2_06 gauri emo=neutral shot=med look=left | अरे! केसर तो पूजा घर में ही रह गया। अभी लाती हूँ। | Arre! Kesar toh pooja ghar mein hi reh gaya. Abhi laati hoon. | Oh! I left the saffron in the prayer room. I'll get it now. | Light, remembering something, quick.
+@pose gauri rest
+@exit gauri left 1.6
+@music sneaky
+@shot wideR
+@wait 0.8
+@enter babuji right 3.6,-0.8 2.4
+@sfx tiptoe
+@wait 1.2
+@pose babuji hold
+@prop laddoo hand
+@sfx tin_open
+S2_07 babuji emo=sly shot=med look=camera | बस एक लड्डू... डॉक्टर को कौन बताएगा? | Bas ek laddoo... doctor ko kaun bataayega? | Just one laddoo... who's going to tell the doctor? | Conspiratorial whisper to camera, giddy and guilty.
+@sfx footsteps
+@emo babuji shocked
+S2_08 babuji emo=nervous look=left | अरे बाप रे! कोई आ रहा है! | Arre baap re! Koi aa raha hai! | Oh my god! Someone's coming! | Panicked whisper, very fast.
+@walk babuji 7.9,-2.9 0.7
+@wait 0.7
+@prop laddoo eat
+@enter pinky left 1.5,-0.6 2.0
+@shot wide
+@look pinky left
+@wait 0.7
+@look pinky right
+@wait 0.7
+@look pinky center
+@shot med pinky
+@emo pinky sly
+@pose pinky hold
+@prop labels swap
+@sfx paper_swish
+@wait 1.4
+@shot insert tins
+@wait 1.4
+S2_09 pinky emo=evil shot=close look=camera | चीनी के डिब्बे पे "नमक"... और नमक के डिब्बे पे "चीनी"। अब देखती हूँ भाभी, कंगन कैसे पहनोगी! | Cheeni ke dibbe pe "namak"... aur namak ke dibbe pe "cheeni". Ab dekhti hoon bhabhi, kangan kaise pehnogi! | "Salt" on the sugar tin... and "sugar" on the salt tin. Now let's see how you wear those bangles, sister-in-law! | Gleeful villain whisper, savouring the plan, then sharper.
+@pose pinky hips
+S2_10 pinky emo=evil | हा हा हा हा हा! | Ha ha ha ha ha! | (evil laugh) | Classic TV-villain laugh, rising, five beats.
+@flash
+@zoom3 pinky
+@emo babuji shocked
+@shot close babuji
+S2_11 babuji emo=shocked | म्म्फ़! पिंकी...?! | Mmmf! Pinky...?! | (mouth full) Mmmf! Pinky...?! | Mouth full of laddoo, muffled shock.
+@exit pinky left 1.2
+@wait 0.4
+@walk babuji 4.6,-0.8 0.9
+@wait 0.6
+S2_12 babuji emo=nervous pose=cheek shot=med | बताऊँ तो लड्डू की चोरी पकड़ी जाएगी... न बताऊँ तो बहू फँस जाएगी... हे भगवान! | Bataaoon toh laddoo ki chori pakdi jaayegi... na bataaoon toh bahu phans jaayegi... he Bhagwaan! | If I tell, my laddoo theft gets caught... if I don't, the bride is trapped... oh God! | Comic dilemma, whiny, ends in a helpless wail.
+@exit babuji right 1.4
+@music kitchen
+@enter gauri left -2.4,-1.4 1.8
+@shot wide
+@wait 0.8
+@pose gauri stir
+@prop spoon pour
+@sfx spoon
+@shot insert pot
+@wait 1.2
+@sfx spoon
+@wait 0.7
+@sfx spoon
+@wait 0.6
+S2_13 gauri emo=happy shot=med | तीन चम्मच चीनी... और थोड़ा सा प्यार। खीर तैयार! | Teen chammach cheeni... aur thoda sa pyaar. Kheer taiyaar! | Three spoons of sugar... and a little love. The kheer is ready! | Proud, happy, satisfied, sing-song.
+@music stop fade=0.3
+@sting dhum
+@shot ecu gauri
+@wait 1.6
+@wipe
+
+
+# ------------------------------------------------------------------------------------------------------------
+SCENE S3 set=hall mood=afternoon
+@cast babuji=4.2,-1.2 saas=6.6,-1.2 raghav=9.0,-1.2 pinky=11.2,-1.2 gauri=2.0,0.2
+@prop table bowls
+@prop tray held
+@music tension
+@shot wideR
+@wait 1.0
+N_04 narrator | और फिर आई... वो घड़ी। | Aur phir aayi... woh ghadi. | And then came... that moment. | Very slow, suspenseful, almost a whisper.
+@pose gauri hold
+S3_01 gauri emo=nervous shot=two:gauri,saas look=saas | माँजी, आपकी पहली रसोई की खीर... मेरा मतलब, मेरी पहली रसोई की खीर। | Maa-ji, aapki pehli rasoi ki kheer... mera matlab, meri pehli rasoi ki kheer. | Mother, your first-cooking kheer... I mean, my first-cooking kheer. | Nervous, trips over the words, embarrassed little laugh.
+S3_02 saas emo=stern shot=med look=gauri | देखते हैं बहू... खानदान की इज़्ज़त का स्वाद कैसा है। | Dekhte hain bahu... khaandaan ki izzat ka swaad kaisa hai. | Let's see, bahu... how the family's honour tastes. | Cold, testing, slow and grand.
+@prop spoon lift
+@pose saas hold
+@shot close saas
+@wait 1.6
+@zooms gauri,pinky,raghav,babuji
+@prop spoon taste
+@sfx gulp
+@shot ecu saas
+@wait 1.4
+@emo saas shocked
+@sting dhum
+@wait 0.6
+S3_03 saas emo=angry pose=raise shot=close | थू! ये क्या है?! नमक!!! | Thoo! Yeh kya hai?! NAMAK!!! | Yuck! What is this?! SALT!!! | Spits, then a full-throated furious roar on "नमक".
+@flash
+@emo gauri shocked
+@thaali
+@music drama
+S3_04 gauri emo=shocked pose=raise shot=close | नमक?! नहीं माँजी... मैंने तो चीनी डाली थी! | Namak?! Nahin Maa-ji... maine toh cheeni daali thi! | Salt?! No, Mother... I put in sugar! | Horrified disbelief, voice breaking.
+@pose gauri rest
+S3_05 pinky emo=sly pose=cheek shot=med look=gauri | हाय भाभी! पहली ही रसोई में नमक? आपने तो पूरे खानदान की नाक कटवा दी! | Haaye bhabhi! Pehli hi rasoi mein namak? Aapne toh poore khaandaan ki naak katwa di! | Oh no, sister-in-law! Salt in your very first cooking? You've shamed the whole family! | Fake sympathy, sugary-poisonous, theatrical gasp at "हाय".
+@pose pinky rest
+S3_06 saas emo=angry pose=point shot=med look=gauri | तीन पीढ़ियों से इस घर में खीर बन रही है... आज तक किसी ने ऐसा अपमान नहीं किया! | Teen peedhiyon se is ghar mein kheer ban rahi hai... aaj tak kisi ne aisa apmaan nahin kiya! | For three generations kheer has been made in this house... no one has ever insulted it like this! | Furious, wounded pride, slow burn rising to a shout.
+@pose saas rest
+S3_07 raghav emo=nervous shot=med look=saas | माँ... शायद... गलती से... | Maa... shaayad... galti se... | Mom... maybe... by mistake... | Timid, stammering, trying to calm her.
+S3_08 saas emo=angry pose=point shot=two:saas,raghav look=raghav | चुप रहो राघव! आज तुम बीच में नहीं बोलोगे! | Chup raho Raghav! Aaj tum beech mein nahin bologe! | Quiet, Raghav! Today you will not interrupt! | Snapping, explosive, cutting him off.
+@emo raghav sad
+@pose saas rest
+@music sad
+@pose gauri wipe
+S3_09 gauri emo=crying shot=close look=saas | माँजी, मेरा विश्वास कीजिए... मैंने अपने हाथों से चीनी के डिब्बे से डाली थी... | Maa-ji, mera vishwaas keejiye... maine apne haathon se cheeni ke dibbe se daali thi... | Mother, please believe me... I put it in with my own hands, from the sugar tin... | Crying, sobbing between words, pleading.
+@pose saas cross
+S3_10 saas emo=stern shot=med look=right | बस! वो कंगन अब इस घर की बहू को नहीं मिलेंगे। | Bas! Woh kangan ab is ghar ki bahu ko nahin milenge. | Enough! The bride of this house will not get those bangles now. | Cold verdict, final, turning away.
+@sting dhum
+S3_11 pinky emo=evil shot=close look=camera | यस! कंगन तो अब मेरे! | Yes! Kangan toh ab mere! | Yes! The bangles are mine now! | Gleeful whisper to camera, barely containing herself.
+@music stop fade=0.5
+@wait 0.8
+@sfx throat
+@wait 0.5
+S3_12 babuji emo=determined pose=raise shot=med | रुको!!! | Ruko!!! | STOP!!! | Booming heroic shout, an old man finding his courage.
+@music heroic
+@zooms saas,gauri,pinky
+@shot med babuji
+@pose babuji point
+S3_13 babuji emo=determined look=pinky | बहू की कोई गलती नहीं है। मैंने अपनी आँखों से देखा... पिंकी ने डिब्बे बदले थे! | Bahu ki koi galti nahin hai. Maine apni aankhon se dekha... Pinky ne dibbe badle the! | The bride did nothing wrong. I saw it with my own eyes... Pinky switched the tins! | Heroic, slow and grand, pointing; dramatic pause before "पिंकी".
+@pose babuji rest
+@emo pinky shocked
+@emo saas shocked
+@flash
+@zoom3 pinky
+S3_14 saas emo=shocked shot=close look=pinky | पिंकी?! | Pinky?! | Pinky?! | Stunned gasp of a mother.
+@music tension
+S3_15 pinky emo=nervous pose=raise shot=med look=babuji | झूठ! पापा झूठ बोल रहे हैं! ...वैसे पापा, आप रसोई में कर क्या रहे थे? | Jhooth! Papa jhooth bol rahe hain! ...Waise Papa, aap rasoi mein kar kya rahe the? | Lies! Papa is lying! ...By the way, Papa, what were YOU doing in the kitchen? | Panicked denial, then sly counter-attack, slowing down.
+@pose pinky hips
+@emo babuji nervous
+@zoom3 babuji
+S3_16 babuji emo=nervous shot=close | मैं...? वो... मैं तो... पानी पीने... | Main...? Woh... main toh... paani peene... | Me...? Well... I was just... drinking water... | Caught, sweating, stammering.
+@emo saas suspicious
+@prop crumbs show
+S3_17 saas emo=suspicious shot=two:saas,babuji look=babuji | पानी? तो आपकी मूँछों पे ये लड्डू का चूरा क्या कर रहा है? | Paani? Toh aapki moonchhon pe yeh laddoo ka choora kya kar raha hai? | Water? Then what are these laddoo crumbs doing on your moustache? | Slow, icy, detective-like suspicion.
+@sting comic
+S3_18 babuji emo=sheepish shot=close look=saas | ...एक लड्डू, भाग्यवान। बस एक। | ...Ek laddoo, bhaagyawaan. Bas ek. | ...One laddoo, my dear. Just one. | Tiny guilty voice, sheepish, comic.
+@prop crumbs hide
+@emo saas angry
+S3_19 saas emo=angry pose=point shot=med look=pinky | और तुम पिंकी! सच-सच बताओ... वरना... | Aur tum Pinky! Sach-sach bataao... varna... | And you, Pinky! Tell the truth... or else... | Threatening, low and dangerous.
+@pose saas rest
+@emo pinky crying
+@pose pinky wipe
+@music sad
+S3_20 pinky emo=crying shot=close | सॉरी माँ! मुझे वो कंगन चाहिए थे... मैंने ही डिब्बे बदले। | Sorry Maa! Mujhe woh kangan chahiye the... maine hi dibbe badle. | Sorry, Mom! I wanted those bangles... I'm the one who switched the tins. | Breaks down wailing, over-the-top serial crying.
+@wipe
+
+
+# ------------------------------------------------------------------------------------------------------------
+SCENE S4 set=hall mood=evening
+@cast babuji=-5.2,0 raghav=-2.6,0.2 saas=0.2,0.4 gauri=2.6,0.4 pinky=5.4,0
+@music resolution
+@shot wide
+@wait 1.2
+@pose saas hold
+S4_01 saas emo=sad shot=two:saas,gauri look=gauri | गौरी, बेटा... मुझसे भूल हो गई। मैंने बिना सोचे तुम पर इल्ज़ाम लगा दिया। | Gauri, beta... mujhse bhool ho gayi. Maine bina soche tum par ilzaam laga diya. | Gauri, my child... I made a mistake. I blamed you without thinking. | Softened, regretful, gentle — the strict voice melting.
+@pose saas rest
+@pose gauri namaste
+S4_02 gauri emo=happy shot=close look=saas | माँजी, बड़ों के आशीर्वाद में ही बहू की जीत होती है। | Maa-ji, badon ke aashirwaad mein hi bahu ki jeet hoti hai. | Mother, a bride's victory lies only in her elders' blessings. | Warm, tearful smile, humble.
+@pose gauri rest
+@prop kangan show
+@pose saas give
+S4_03 saas emo=proud shot=two:saas,gauri look=gauri | ये लो... खानदानी कंगन। आज से ये तुम्हारे। | Yeh lo... khaandaani kangan. Aaj se yeh tumhaare. | Take these... the family bangles. From today they are yours. | Proud, loving, ceremonial.
+@prop kangan give
+@sfx bangles
+@sfx sparkle
+@pose saas rest
+@pose gauri hold
+@emo gauri happy
+@shot close gauri
+@wait 1.5
+@pose gauri rest
+@prop kangan wear
+@shot med pinky
+@emo saas stern
+S4_04 saas emo=stern shot=two:saas,pinky look=pinky | और पिंकी! एक महीने तक घर के सारे बर्तन तुम धोओगी। | Aur Pinky! Ek mahine tak ghar ke saare bartan tum dhoogi. | And Pinky! For one month, you will wash all the dishes in the house. | Stern but with a hidden smile, sentencing.
+@emo pinky shocked
+S4_05 pinky emo=shocked pose=raise shot=close | एक महीना?! माँ... मेरे नाखून! | Ek mahina?! Maa... mere naakhoon! | A whole month?! Mom... my nails! | Comic horror, whining, dramatic.
+@pose pinky rest
+@emo pinky sad
+S4_06 saas emo=stern shot=two:saas,babuji look=babuji | और आप... एक महीने तक लड्डू बंद। सिर्फ़ करेले का जूस। | Aur aap... ek mahine tak laddoo band. Sirf karele ka juice. | And you... no laddoos for a month. Only bitter-gourd juice. | Dry, deadpan, enjoying it a little.
+@emo babuji shocked
+@sting comic
+S4_07 babuji emo=shocked pose=cheek shot=close | करेला?! हे भगवान... सच बोलने की इतनी बड़ी सज़ा! | Karela?! He Bhagwaan... sach bolne ki itni badi saza! | Bitter gourd?! Oh God... such a big punishment for telling the truth! | Comic despair, wailing at the heavens.
+@pose babuji rest
+@emo babuji happy
+S4_08 raghav emo=happy shot=med | तो फिर... खीर दोबारा बने? इस बार सब मिलकर! | Toh phir... kheer dobaara bane? Is baar sab milkar! | So then... shall we make the kheer again? This time all together! | Bright, hopeful, peace-maker.
+S4_09 gauri emo=happy shot=two:gauri,raghav look=raghav | हाँ! और इस बार... चीनी मैं ख़ुद चखकर डालूँगी! | Haan! Aur is baar... cheeni main khud chakhkar daaloongi! | Yes! And this time... I'll taste the sugar myself before I add it! | Playful, cheeky, laughing at herself.
+@emo saas happy
+@emo pinky happy
+@music finale
+@shot wide
+S4_10 saas emo=happy | हा हा हा! | Ha ha ha! | (laughs) | Hearty, warm matriarch laugh.
+S4_11 babuji emo=happy | हो हो हो! | Ho ho ho! | (laughs) | Big belly laugh of an old man.
+S4_12 raghav emo=happy | हा हा! | Ha ha! | (laughs) | Young man's happy laugh.
+S4_13 pinky emo=happy | ही ही ही! | Hee hee hee! | (giggles) | Girlish giggle.
+S4_14 gauri emo=happy | हा हा हा! | Ha ha ha! | (laughs) | Sweet happy laugh.
+@wait 1.4
+@wipe
+
+
+# ------------------------------------------------------------------------------------------------------------
+SCENE S5 set=exterior mood=night
+@prop haveli up
+@music mystery
+@sfx crickets vol=0.7
+@shot facade
+@wait 1.6
+N_05 narrator | खीर तो फिर से बन गई... पर क्या पिंकी सच में सुधरेगी? | Kheer toh phir se ban gayi... par kya Pinky sach mein sudhregi? | The kheer was made again... but will Pinky really change? | Slow, teasing, mysterious.
+@sfx doorbell
+@prop silhouette in
+@shot gate
+@wait 2.2
+@cast saas=0,3.2
+@emo saas shocked
+@shot close saas
+S5_01 saas emo=shocked pose=raise | ये... ये तो...! | Yeh... yeh toh...! | This... this is...! | Stunned whisper, breath caught.
+@flash
+@zoom3 saas
+N_06 narrator | कौन है ये मेहमान? जानने के लिए देखिए... कागज़ की हवेली! | Kaun hai yeh mehmaan? Jaanne ke liye dekhiye... Kaagaz Ki Haveli! | Who is this guest? To find out, watch... Kaagaz Ki Haveli! | Big TV voice-over cliffhanger, grand finish on the title.
+@title end
